@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — Natural Supplements & Skin-Warm Perfume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#ECE3D8;
+  --bg-soft:#F8F2EC;
+  --bg-deep:#E3D6C7;
+  --nude:#D9B8A3;
+  --mocha:#8B6F5C;
+  --gold:#C9A66B;
+  --rose:#C99C8B;
+  --ink:#3D2B26;
+  --ink-soft:rgba(61,43,38,.68);
+  --ink-faint:rgba(61,43,38,.42);
+  --line:rgba(61,43,38,.14);
+  --radius-lg:30px;
+  --radius-md:20px;
+  --radius-sm:12px;
+  --font-display:'Fraunces',serif;
+  --font-body:'Work Sans',sans-serif;
+  --font-mono:'Space Mono',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-weight:400;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+input,select,textarea{font-family:inherit;}
+
+.wrap{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 clamp(20px,5vw,48px);
+}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--mocha);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{
+  content:'';
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--gold);
+  display:inline-block;
+}
+
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+
+.btn{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:14.5px;
+  padding:14px 28px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s, color .3s, border-color .3s;
+}
+.btn-solid{
+  background:var(--ink);
+  color:var(--bg-soft);
+}
+.btn-solid:hover{transform:translateY(-2px); box-shadow:0 14px 28px -10px rgba(61,43,38,.45);}
+.btn-line{
+  background:transparent;
+  color:var(--ink);
+  border:1.5px solid var(--ink);
+}
+.btn-line:hover{background:var(--ink); color:var(--bg-soft); transform:translateY(-2px);}
+.btn-small{
+  padding:10px 20px;
+  font-size:13px;
+  background:var(--bg-soft);
+  border:1.5px solid var(--line);
+  color:var(--ink);
+}
+.btn-small:hover{border-color:var(--ink);}
+.btn-danger{
+  padding:9px 16px; font-size:12.5px; background:transparent; color:#A14B3E; border:1.5px solid rgba(161,75,62,.4);
+}
+.btn-danger:hover{background:rgba(161,75,62,.08); border-color:#A14B3E;}
+.btn[disabled]{opacity:.35; cursor:not-allowed; pointer-events:none;}
+
+/* reveal */
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important; transform:none!important; transition:none!important;}
+  *{animation:none!important;}
+}
+
+/* ===== NAV ===== */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(236,227,216,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px clamp(20px,5vw,48px);
+}
+.logo{
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.nav-links{display:flex; align-items:center; gap:34px;}
+.nav-links a{
+  font-size:14px; font-weight:500; color:var(--ink-soft);
+  position:relative; transition:color .25s;
+}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px;
+  background:var(--gold); transition:width .3s var(--ease);
+}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex; align-items:center; gap:18px;}
+.burger{display:none; flex-direction:column; gap:5px; width:26px;}
+.burger span{height:2px; background:var(--ink); border-radius:2px;}
+@media (max-width:860px){
+  .nav-links{display:none;}
+  .burger{display:flex;}
+  .nav-cta .btn-line{display:none;}
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  padding:88px clamp(20px,5vw,48px) 60px;
+  overflow:hidden;
+}
+.hero-blob{
+  position:absolute; border-radius:50%; filter:blur(60px); z-index:0;
+  animation:float 14s ease-in-out infinite;
+}
+.blob-gold{width:380px;height:380px; background:radial-gradient(circle,var(--gold),transparent 70%); opacity:.55; top:-120px; right:6%;}
+.blob-rose{width:320px;height:320px; background:radial-gradient(circle,var(--rose),transparent 70%); opacity:.5; bottom:-100px; left:2%; animation-delay:-7s;}
+@keyframes float{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-26px) scale(1.06);}
+}
+.hero-sparkles{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0;}
+.sparkle{
+  position:absolute;
+  clip-path:polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  opacity:0;
+  animation:sparkle-float 8s ease-in-out infinite;
+}
+@keyframes sparkle-float{
+  0%{opacity:0; transform:translateY(10px) scale(.5) rotate(0deg);}
+  15%{opacity:.9;}
+  50%{opacity:.55; transform:translateY(-20px) scale(1) rotate(90deg);}
+  85%{opacity:.9;}
+  100%{opacity:0; transform:translateY(-38px) scale(.5) rotate(180deg);}
+}
+
+/* supplement process strip */
+.process-strip{display:flex; align-items:center; justify-content:center; gap:0; margin-bottom:46px; flex-wrap:wrap;}
+.process-step{display:flex; flex-direction:column; align-items:center; gap:10px; width:116px;}
+.process-icon{
+  width:58px; height:58px; border-radius:50%; background:var(--bg-soft); border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  animation:process-pulse 3s ease-in-out infinite;
+}
+.process-step span{font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); text-align:center; line-height:1.4;}
+.process-line{
+  width:54px; height:2px; margin:0 2px 30px; opacity:.8; border-radius:2px;
+  background-image:repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 12px);
+  background-size:24px 2px;
+  animation:process-line-flow 1s linear infinite;
+}
+@keyframes process-pulse{
+  0%,100%{transform:scale(1); box-shadow:0 0 0 0 rgba(201,166,107,0);}
+  50%{transform:scale(1.08); box-shadow:0 0 0 9px rgba(201,166,107,.12);}
+}
+@keyframes process-line-flow{
+  0%{background-position:0 0;}
+  100%{background-position:24px 0;}
+}
+@media (max-width:560px){.process-line{display:none;}}
+
+.hero-inner{
+  position:relative; z-index:1;
+  display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center;
+  max-width:1200px; margin:0 auto;
+}
+.hero-copy h1{
+  font-size:clamp(40px,6vw,68px);
+  line-height:1.04;
+  margin:18px 0 22px;
+}
+.hero-copy h1 em{
+  font-style:italic; color:var(--mocha);
+}
+.hero-copy p{
+  font-size:17px; color:var(--ink-soft); max-width:460px; margin-bottom:32px;
+}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+.hero-art{position:relative; display:flex; justify-content:center;}
+.hero-art svg{width:100%; max-width:380px;}
+
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-art{order:-1; max-width:260px; margin:0 auto;}
+}
+
+/* ===== PHILOSOPHY STRIP ===== */
+.philosophy{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:var(--bg-soft);
+}
+.philosophy .wrap{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:40px;
+  padding:52px clamp(20px,5vw,48px);
+}
+.pillar h3{font-size:18px; margin-bottom:10px; font-weight:600;}
+.pillar p{font-size:14.5px; color:var(--ink-soft);}
+.pillar-mark{
+  font-family:var(--font-mono); font-size:12px; color:var(--gold); margin-bottom:14px; letter-spacing:.06em;
+}
+@media (max-width:760px){
+  .philosophy .wrap{grid-template-columns:1fr; gap:28px;}
+}
+
+/* ===== SECTION HEADERS ===== */
+.section{padding:96px clamp(20px,5vw,48px);}
+.section-head{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+  margin-bottom:48px; flex-wrap:wrap;
+}
+.section-head h2{font-size:clamp(30px,4vw,44px); margin-top:14px;}
+.section-head p{color:var(--ink-soft); max-width:380px; font-size:15px;}
+
+/* ===== PRODUCT GRID ===== */
+.grid-4{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+}
+@media (max-width:1080px){.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.grid-4{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--bg-soft);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:22px;
+  display:flex; flex-direction:column;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.card:hover{transform:translateY(-6px); box-shadow:0 22px 40px -22px rgba(61,43,38,.35);}
+
+.swatch{
+  height:150px; border-radius:var(--radius-md);
+  margin-bottom:18px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.swatch svg{width:64px; height:auto;}
+.swatch img{width:100%; height:100%; object-fit:cover; border-radius:inherit;}
+.accent-rose{background:linear-gradient(135deg,#F1E2D6,#C99C8B);}
+.accent-mocha{background:linear-gradient(135deg,#C7B6A8,#8B6F5C);}
+.accent-gold{background:linear-gradient(135deg,#E9DCC9,#C9A66B);}
+.accent-nude{background:linear-gradient(135deg,#E7C9BC,#D9B8A3);}
+
+.card-name{font-family:var(--font-display); font-size:19px; font-weight:600; margin-bottom:4px;}
+.card-desc{font-size:13px; color:var(--ink-soft); margin-bottom:14px; min-height:34px;}
+.card-price{font-family:var(--font-mono); font-size:14px; color:var(--ink); margin-bottom:14px;}
+
+/* supplement facts panel */
+.facts{
+  border:1.5px solid var(--ink); border-radius:8px;
+  padding:10px 12px; margin-bottom:16px; background:var(--bg);
+}
+.facts-title{
+  font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em;
+  border-bottom:2px solid var(--ink); padding-bottom:5px; margin-bottom:6px;
+}
+.facts-row{
+  display:flex; justify-content:space-between; font-family:var(--font-mono);
+  font-size:11px; padding:3px 0; border-bottom:1px solid var(--line);
+}
+.facts-row:last-child{border-bottom:none;}
+.facts-tag{
+  font-size:11px; color:var(--mocha); margin-top:6px; font-style:italic;
+}
+
+/* fragrance note pyramid */
+.pyramid{margin-bottom:16px;}
+.note-row{margin-bottom:8px;}
+.note-label{
+  font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--ink-faint); margin-bottom:3px; display:flex; justify-content:space-between;
+}
+.note-bar{
+  height:6px; border-radius:4px; background:var(--bg-deep); overflow:hidden;
+}
+.note-bar span{display:block; height:100%; border-radius:4px;}
+.note-words{font-size:12px; color:var(--ink-soft); margin-top:3px;}
+
+.card .btn{margin-top:auto; align-self:flex-start;}
+.empty-note{font-size:14px; color:var(--ink-faint); padding:30px 0;}
+
+/* ===== RITUAL TIMELINE ===== */
+.ritual{background:var(--bg-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.ritual-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:48px;
+}
+@media (max-width:800px){.ritual-grid{grid-template-columns:1fr;}}
+.ritual-step{
+  background:var(--bg-soft); border-radius:var(--radius-md); padding:28px;
+  border:1px solid var(--line); position:relative;
+}
+.ritual-time{font-family:var(--font-mono); font-size:11px; color:var(--gold); letter-spacing:.1em; text-transform:uppercase;}
+.ritual-step h3{font-size:20px; margin:10px 0 8px;}
+.ritual-step p{font-size:14px; color:var(--ink-soft);}
+
+/* ===== TESTIMONIALS ===== */
+.quotes{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:48px;}
+@media (max-width:900px){.quotes{grid-template-columns:1fr;}}
+.quote-card{
+  background:var(--bg-soft); border-radius:var(--radius-md); padding:26px;
+  border:1px solid var(--line);
+}
+.quote-card p{font-family:var(--font-display); font-size:17px; line-height:1.45; margin-bottom:14px;}
+.quote-name{font-family:var(--font-mono); font-size:11px; color:var(--mocha); text-transform:uppercase; letter-spacing:.06em;}
+
+/* ===== NEWSLETTER ===== */
+.newsletter{
+  background:var(--ink); color:var(--bg-soft); border-radius:var(--radius-lg);
+  margin:0 clamp(20px,5vw,48px) 0; padding:64px clamp(24px,6vw,72px);
+  display:flex; justify-content:space-between; align-items:center; gap:40px; flex-wrap:wrap;
+  position:relative; overflow:hidden;
+}
+.newsletter::before{
+  content:''; position:absolute; width:300px; height:300px; border-radius:50%;
+  background:radial-gradient(circle,var(--gold),transparent 70%); opacity:.25; top:-80px; right:-60px;
+}
+.newsletter h2{color:var(--bg-soft); font-size:clamp(26px,3.4vw,36px); max-width:420px; position:relative; z-index:1;}
+.newsletter p{color:rgba(248,242,236,.65); font-size:14px; margin-top:10px; max-width:380px; position:relative; z-index:1;}
+.nl-form{display:flex; gap:10px; position:relative; z-index:1; flex-wrap:wrap;}
+.nl-form input{
+  background:rgba(248,242,236,.1); border:1.5px solid rgba(248,242,236,.3);
+  border-radius:999px; padding:13px 20px; color:var(--bg-soft); font-family:var(--font-body); font-size:14px;
+  min-width:240px;
+}
+.nl-form input::placeholder{color:rgba(248,242,236,.5);}
+.nl-form .btn-solid{background:var(--gold); color:var(--ink);}
+.nl-msg{font-size:13px; margin-top:10px; color:var(--gold); display:none;}
+
+/* ===== FOOTER ===== */
+footer{padding:70px clamp(20px,5vw,48px) 36px;}
+.footer-top{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; margin-bottom:50px;
+}
+.footer-brand p{color:var(--ink-soft); font-size:14px; max-width:280px; margin-top:12px;}
+.footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
+.footer-col h4{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mocha); margin-bottom:14px;}
+.footer-col a{display:block; font-size:14px; color:var(--ink-soft); margin-bottom:9px; transition:color .2s; background:none; border:none; cursor:pointer; padding:0; text-align:left;}
+.footer-col a:hover{color:var(--ink);}
+.footer-bottom{
+  border-top:1px solid var(--line); padding-top:24px; display:flex; justify-content:space-between;
+  font-size:12.5px; color:var(--ink-faint); flex-wrap:wrap; gap:10px;
+}
+
+/* ===================== ADMIN PORTAL ===================== */
+#admin-view{min-height:100vh; background:var(--bg);}
+.admin-screen{min-height:100vh; display:flex; flex-direction:column;}
+
+.admin-login-wrap{
+  flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px;
+}
+.admin-login-card{
+  width:100%; max-width:380px; background:var(--bg-soft); border:1px solid var(--line);
+  border-radius:var(--radius-lg); padding:40px 34px;
+}
+.admin-login-card .logo{display:block; margin-bottom:6px;}
+.admin-login-card .eyebrow{margin-bottom:18px; display:block;}
+.field{margin-bottom:16px;}
+.field label{display:block; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mocha); margin-bottom:6px;}
+.field input,.field select,.field textarea{
+  width:100%; padding:11px 14px; border-radius:10px; border:1.5px solid var(--line);
+  background:var(--bg); color:var(--ink); font-size:14px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none; border-color:var(--gold);}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.admin-error{
+  background:rgba(161,75,62,.1); border:1px solid rgba(161,75,62,.35); color:#8A3B2F;
+  border-radius:10px; padding:10px 14px; font-size:13px; margin-bottom:16px; display:none;
+}
+.demo-hint{
+  margin-top:22px; padding-top:18px; border-top:1px solid var(--line);
+  font-family:var(--font-mono); font-size:11.5px; color:var(--ink-faint); line-height:1.7;
+}
+.demo-hint b{color:var(--ink-soft);}
+
+.admin-topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:18px clamp(20px,5vw,40px); border-bottom:1px solid var(--line); background:var(--bg-soft); flex-wrap:wrap;
+}
+.admin-user{display:flex; align-items:center; gap:10px;}
+.role-badge{
+  font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+  padding:4px 10px; border-radius:999px; border:1.5px solid var(--line);
+}
+.role-badge.role-admin{background:var(--ink); color:var(--bg-soft); border-color:var(--ink);}
+.role-badge.role-editor{background:var(--gold); color:var(--ink); border-color:var(--gold);}
+.role-badge.role-viewer{background:transparent; color:var(--ink-soft);}
+
+.admin-body{flex:1; padding:32px clamp(20px,5vw,40px) 60px; max-width:1100px; margin:0 auto; width:100%;}
+.admin-tabs{display:flex; gap:8px; margin-bottom:28px;}
+.tab-btn{
+  padding:10px 20px; border-radius:999px; font-size:13.5px; font-weight:600; color:var(--ink-soft);
+  border:1.5px solid var(--line); background:var(--bg-soft);
+}
+.tab-btn.active{background:var(--ink); color:var(--bg-soft); border-color:var(--ink);}
+.admin-tab-panel-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; gap:12px; flex-wrap:wrap;}
+.admin-tab-panel-head h2{font-size:24px;}
+
+.admin-list{display:flex; flex-direction:column; gap:10px;}
+.admin-row{
+  display:flex; align-items:center; gap:16px; padding:14px 16px; background:var(--bg-soft);
+  border:1px solid var(--line); border-radius:14px; flex-wrap:wrap;
+}
+.row-swatch{width:42px; height:42px; border-radius:10px; flex-shrink:0; overflow:hidden;}
+.row-swatch img{width:100%; height:100%; object-fit:cover; display:block;}
+.row-main{flex:1; min-width:160px;}
+.row-main .rname{font-weight:600; font-size:14.5px;}
+.row-main .rmeta{font-size:12px; color:var(--ink-soft); font-family:var(--font-mono); margin-top:2px;}
+.row-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+.row-cat{
+  font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--mocha); border:1px solid var(--line); padding:3px 8px; border-radius:999px;
+}
+.row-hidden{opacity:.45;}
+.row-price{display:flex; align-items:center; gap:4px; font-family:var(--font-mono); font-size:13px; color:var(--ink);}
+.row-price span{color:var(--ink-faint);}
+.row-price input{
+  width:64px; padding:6px 8px; border-radius:8px; border:1.5px solid var(--line);
+  background:var(--bg); font-family:var(--font-mono); font-size:13px; color:var(--ink);
+}
+.row-price input:focus{outline:none; border-color:var(--gold);}
+.setup-banner{
+  background:rgba(201,166,107,.18); border:1px solid var(--gold); color:#7A5A1E;
+  border-radius:10px; padding:12px 14px; font-size:12.5px; line-height:1.6; margin-bottom:16px; display:none;
+}
+.toggle-pill{
+  display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-soft); cursor:pointer;
+  font-family:var(--font-mono);
+}
+.toggle-pill input{accent-color:var(--ink); width:14px; height:14px;}
+
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(61,43,38,.45); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; padding:24px; z-index:200;
+}
+.modal{
+  width:100%; max-width:540px; max-height:88vh; overflow-y:auto;
+  background:var(--bg-soft); border-radius:var(--radius-lg); padding:32px; border:1px solid var(--line);
+}
+.modal h3{font-size:22px; margin-bottom:20px;}
+.modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:24px; padding-top:18px; border-top:1px solid var(--line);}
+.cat-fields{display:none;}
+.cat-fields.show{display:block;}
+.photo-upload{
+  display:flex; align-items:center; gap:14px; margin-bottom:16px; padding:12px;
+  background:var(--bg); border:1.5px dashed var(--line); border-radius:14px;
+}
+.photo-preview{
+  width:64px; height:64px; border-radius:10px; background:var(--bg-deep);
+  display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;
+}
+.photo-preview img{width:100%; height:100%; object-fit:cover; display:none;}
+.photo-preview .photo-placeholder{font-size:10px; color:var(--ink-faint); text-align:center; font-family:var(--font-mono); padding:4px;}
+.photo-upload-actions{flex:1; display:flex; flex-direction:column; gap:6px;}
+.photo-upload-actions input[type=file]{font-size:12.5px;}
+.photo-hint{font-size:11.5px; color:var(--ink-faint);}
+.notice-box{
+  font-size:13px; color:var(--ink-soft); background:var(--bg); border:1px solid var(--line);
+  border-radius:12px; padding:14px 16px; margin-bottom:18px;
+}
+@media (max-width:560px){.field-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div id="site-view">
+
+<header>
+  <nav class="nav wrap" style="padding-left:0;padding-right:0;">
+    <a href="#" class="logo">Lumina</a>
+    <ul class="nav-links">
+      <li><a href="#supplements">Supplements</a></li>
+      <li><a href="#perfume">Perfume</a></li>
+      <li><a href="#ritual">Ritual</a></li>
+      <li><a href="#about">Philosophy</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#supplements" class="btn btn-line">Shop the glow</a>
+      <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-blob blob-gold"></div>
+  <div class="hero-blob blob-rose"></div>
+  <div class="hero-sparkles">
+    <span class="sparkle" style="top:14%; left:8%; width:9px; height:9px; background:var(--gold); animation-delay:0s;"></span>
+    <span class="sparkle" style="top:62%; left:4%; width:7px; height:7px; background:var(--rose); animation-delay:1.4s;"></span>
+    <span class="sparkle" style="top:8%; left:46%; width:11px; height:11px; background:var(--rose); animation-delay:2.6s;"></span>
+    <span class="sparkle" style="top:78%; left:38%; width:8px; height:8px; background:var(--gold); animation-delay:.8s;"></span>
+    <span class="sparkle" style="top:22%; left:88%; width:10px; height:10px; background:var(--mocha); animation-delay:3.4s;"></span>
+    <span class="sparkle" style="top:68%; left:92%; width:8px; height:8px; background:var(--gold); animation-delay:2s;"></span>
+    <span class="sparkle" style="top:40%; left:62%; width:7px; height:7px; background:var(--rose); animation-delay:4.2s;"></span>
+    <span class="sparkle" style="top:90%; left:70%; width:9px; height:9px; background:var(--gold); animation-delay:1.8s;"></span>
+    <span class="sparkle" style="top:5%; left:20%; width:7px; height:7px; background:var(--mocha); animation-delay:5s;"></span>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Natural rituals, bottled</span>
+      <h1>Glow within.<br><em>Wear</em> without.</h1>
+      <p>Lumina pairs clean, plant-rooted supplements with skin-warm perfume oils — two small rituals that add up to one quiet kind of radiance.</p>
+      <div class="hero-actions">
+        <a href="#supplements" class="btn btn-solid">Shop supplements</a>
+        <a href="#perfume" class="btn btn-line">Shop perfume</a>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <svg viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(20,40) rotate(-18 130 70)">
+          <path d="M10 70a60 60 0 0 1 60-60h120a60 60 0 0 1 0 120H70a60 60 0 0 1-60-60z" fill="#F8F2EC" stroke="#3D2B26" stroke-width="2.5"/>
+          <path d="M130 10v120" stroke="#3D2B26" stroke-width="2.5"/>
+          <path d="M70 10a60 60 0 0 0-60 60 60 60 0 0 0 60 60" fill="#C9A66B"/>
+        </g>
+        <g transform="translate(150,150)">
+          <rect x="20" y="60" width="90" height="120" rx="14" fill="#F8F2EC" stroke="#3D2B26" stroke-width="2.5"/>
+          <rect x="50" y="30" width="30" height="34" rx="4" fill="#D9B8A3" stroke="#3D2B26" stroke-width="2.5"/>
+          <rect x="42" y="10" width="46" height="22" rx="8" fill="#C99C8B" stroke="#3D2B26" stroke-width="2.5"/>
+          <line x1="36" y1="110" x2="94" y2="110" stroke="#3D2B26" stroke-width="1.5" opacity=".5"/>
+          <line x1="36" y1="128" x2="94" y2="128" stroke="#3D2B26" stroke-width="1.5" opacity=".5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy">
+  <div class="wrap reveal">
+    <div class="pillar">
+      <div class="pillar-mark">No.&nbsp;01</div>
+      <h3>Clean by default</h3>
+      <p>No fillers, no synthetic dyes, no mystery binders. What's on the label is what's in the capsule.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-mark">No.&nbsp;02</div>
+      <h3>Made for skin and self</h3>
+      <p>Formulas your body can actually absorb, and fragrance oils your skin keeps close instead of broadcasting.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-mark">No.&nbsp;03</div>
+      <h3>Slow, not trendy</h3>
+      <p>Small batches, sourced ingredients, and nothing reformulated to chase a hashtag.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="supplements">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">From the inside</span>
+        <h2>The supplement edit</h2>
+      </div>
+      <p>Plant-rooted, dermatologist-considered, dosed the way a daily habit should be — easy to keep.</p>
+    </div>
+
+    <div class="process-strip reveal">
+      <div class="process-step">
+        <div class="process-icon" style="animation-delay:0s;">
+          <svg viewBox="0 0 80 40" width="30"><path d="M5 20a15 15 0 0 1 15-15h40a15 15 0 0 1 0 30H20A15 15 0 0 1 5 20z" fill="#F8F2EC" stroke="#3D2B26" stroke-width="2"/><path d="M40 5v30" stroke="#3D2B26" stroke-width="2"/><path d="M20 5a15 15 0 0 0 0 30" fill="#C9A66B" opacity=".55"/></svg>
+        </div>
+        <span>Natural capsule</span>
+      </div>
+      <div class="process-line"></div>
+      <div class="process-step">
+        <div class="process-icon" style="animation-delay:.7s;">
+          <svg viewBox="0 0 40 40" width="24"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#C99C8B"/></svg>
+        </div>
+        <span>Gently absorbed</span>
+      </div>
+      <div class="process-line"></div>
+      <div class="process-step">
+        <div class="process-icon" style="animation-delay:1.4s;">
+          <svg viewBox="0 0 40 40" width="26"><circle cx="20" cy="20" r="9" fill="#C9A66B"/><g stroke="#C9A66B" stroke-width="2" stroke-linecap="round"><line x1="20" y1="2" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="38"/><line x1="2" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="38" y2="20"/><line x1="7" y1="7" x2="11" y2="11"/><line x1="29" y1="29" x2="33" y2="33"/><line x1="7" y1="33" x2="11" y2="29"/><line x1="29" y1="11" x2="33" y2="7"/></g></svg>
+        </div>
+        <span>Shows up as glow</span>
+      </div>
+    </div>
+
+    <div class="grid-4" id="supplements-grid"></div>
+  </div>
+</section>
+
+<section class="section" id="perfume" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">From the outside</span>
+        <h2>The scent edit</h2>
+      </div>
+      <p>Skin-scents, not room-fillers — oils that warm up on you instead of announcing themselves.</p>
+    </div>
+
+    <div class="process-strip reveal">
+      <div class="process-step">
+        <div class="process-icon" style="animation-delay:0s;">
+          <svg viewBox="0 0 40 40" width="26"><circle cx="20" cy="20" r="5" fill="#C9A66B"/><g stroke="#C9A66B" stroke-width="2.5" stroke-linecap="round"><line x1="20" y1="4" x2="20" y2="11"/><line x1="20" y1="29" x2="20" y2="36"/><line x1="4" y1="20" x2="11" y2="20"/><line x1="29" y1="20" x2="36" y2="20"/><line x1="9" y1="9" x2="14" y2="14"/><line x1="26" y1="26" x2="31" y2="31"/><line x1="9" y1="31" x2="14" y2="26"/><line x1="26" y1="14" x2="31" y2="9"/></g></svg>
+        </div>
+        <span>First spritz</span>
+      </div>
+      <div class="process-line"></div>
+      <div class="process-step">
+        <div class="process-icon" style="animation-delay:.7s;">
+          <svg viewBox="0 0 40 40" width="24"><path d="M20 6c3 4 3 8 0 10 -3-2-3-6 0-10z M20 34c3-4 3-8 0-10 -3 2-3 6 0 10z M6 20c4-3 8-3 10 0 -2 3-6 3-10 0z M34 20c-4 3-8 3-10 0 2-3 6-3 10 0z" fill="#C99C8B"/><circle cx="20" cy="20" r="3.5" fill="#C99C8B"/></svg>
+        </div>
+        <span>20 minutes in</span>
+      </div>
+      <div class="process-line"></div>
+      <div class="process-step">
+        <div class="process-icon" style="animation-delay:1.4s;">
+          <svg viewBox="0 0 40 40" width="26"><path d="M10 28c0-9 6-16 10-19 4 3 10 10 10 19a10 10 0 0 1-20 0z" fill="none" stroke="#8B6F5C" stroke-width="2"/><path d="M14 27c0-6 4-11 6-13" stroke="#8B6F5C" stroke-width="1.5" opacity=".6" fill="none"/></svg>
+        </div>
+        <span>Hours later, on skin</span>
+      </div>
+    </div>
+
+    <div class="grid-4" id="perfume-grid"></div>
+  </div>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="section wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">A day, in two rituals</span>
+        <h2>Build your routine</h2>
+      </div>
+      <p>Nothing complicated — just two small moments stacked onto a day you already have.</p>
+    </div>
+    <div class="ritual-grid">
+      <div class="ritual-step reveal">
+        <span class="ritual-time">Morning</span>
+        <h3>Take your edit</h3>
+        <p>Collagen or probiotic, with breakfast — the habit that does its work quietly, in the background.</p>
+      </div>
+      <div class="ritual-step reveal">
+        <span class="ritual-time">Midday</span>
+        <h3>Warm the scent</h3>
+        <p>A touch of oil at the wrist and collarbone, where body heat carries it without shouting.</p>
+      </div>
+      <div class="ritual-step reveal">
+        <span class="ritual-time">Evening</span>
+        <h3>Wind down</h3>
+        <p>Ashwagandha before bed, so tomorrow's glow starts with tonight's rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">What people notice</span>
+        <h2>Worn quietly, said loudly</h2>
+      </div>
+    </div>
+    <div class="quotes">
+      <div class="quote-card reveal">
+        <p>"My skin stopped looking tired before anyone could tell me why. Turns out it was the collagen."</p>
+        <div class="quote-name">Amara · Glow Collagen</div>
+      </div>
+      <div class="quote-card reveal">
+        <p>"Golden Hour smells like me, just slightly better. People lean in instead of asking what I'm wearing."</p>
+        <div class="quote-name">Sefi · Golden Hour</div>
+      </div>
+      <div class="quote-card reveal">
+        <p>"The ashwagandha is the first thing that's actually made my evenings feel like evenings."</p>
+        <div class="quote-name">Ruth · Calm Ashwagandha</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="margin-bottom:90px;">
+  <div class="newsletter reveal">
+    <div>
+      <h2>Get 10% off your first ritual.</h2>
+      <p>One email a month — new formulas, restocks, nothing else.</p>
+    </div>
+    <div>
+      <form class="nl-form" id="nl-form">
+        <input type="email" required placeholder="you@email.com">
+        <button class="btn btn-solid" type="submit">Subscribe</button>
+      </form>
+      <div class="nl-msg" id="nl-msg">You're on the list — check your inbox for the code.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">Lumina</a>
+        <p>Natural supplements and skin-warm perfume, made for the quiet version of glow.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#supplements">Supplements</a>
+          <a href="#perfume">Perfume</a>
+          <a href="#ritual">Ritual sets</a>
+        </div>
+        <div class="footer-col">
+          <h4>Lumina</h4>
+          <a href="#about">Philosophy</a>
+          <a href="#">Ingredients</a>
+          <a href="#">Contact</a>
+          <a id="open-admin-link">Staff login</a>
+        </div>
+        <div class="footer-col">
+          <h4>Follow</h4>
+          <a href="#">Instagram</a>
+          <a href="#">TikTok</a>
+          <a href="#">Pinterest</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lumina Store. Natural ingredients, gentle on skin, kind to the planet.</span>
+      <span>Made with care, not synthetics.</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+<!-- ============ ADMIN VIEW ============ -->
+<div id="admin-view" style="display:none;">
+
+  <div id="admin-login" class="admin-screen">
+    <div class="admin-login-wrap">
+      <div class="admin-login-card">
+        <span class="logo">Lumina</span>
+        <span class="eyebrow">Staff portal</span>
+        <div class="setup-banner" id="setup-banner">
+          <b>Firebase isn't configured yet.</b> Open this file, find the <code>firebaseConfig</code> object near the top of the script, and paste in your own project's keys from the Firebase console. See the setup guide that came with this file.
+        </div>
+        <div class="admin-error" id="login-error">Incorrect email or password.</div>
+        <form id="login-form">
+          <div class="field"><label>Email</label><input type="email" id="login-email" autocomplete="username" required></div>
+          <div class="field"><label>Password</label><input type="password" id="login-password" autocomplete="current-password" required></div>
+          <button type="submit" class="btn btn-solid" style="width:100%; justify-content:center;">Log in</button>
+        </form>
+        <button class="btn btn-small" id="forgot-password-btn" style="width:100%; justify-content:center; margin-top:10px;">Forgot password?</button>
+        <button class="btn btn-small" id="back-to-site-login" style="width:100%; justify-content:center; margin-top:10px;">Back to store</button>
+        <div class="demo-hint">
+          No account yet? An admin adds teammates from <b>Team &amp; privileges</b> once logged in. First time setting this up? See the setup guide for how to create your own first admin account.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-dashboard" class="admin-screen" style="display:none;">
+    <div class="admin-topbar">
+      <span class="logo" style="font-size:19px;">Lumina Admin</span>
+      <div class="admin-user">
+        <span id="current-username" style="font-size:14px; font-weight:600;"></span>
+        <span class="role-badge" id="current-role-badge"></span>
+        <button class="btn btn-small" id="back-to-site-btn">View store</button>
+        <button class="btn btn-small" id="logout-btn">Log out</button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="products">Products</button>
+        <button class="tab-btn" data-tab="team" id="team-tab-btn">Team &amp; privileges</button>
+      </div>
+
+      <div id="tab-products" class="admin-tab-panel">
+        <div class="admin-tab-panel-head">
+          <h2>Products</h2>
+          <button class="btn btn-solid" id="add-product-btn">+ Add product</button>
+        </div>
+        <div class="admin-list" id="admin-product-list"></div>
+      </div>
+
+      <div id="tab-team" class="admin-tab-panel" style="display:none;">
+        <div class="notice-box">Roles control what a teammate can do here: <b>Admin</b> — add, edit, delete products and manage the team. <b>Editor</b> — add and edit products, can't delete or manage the team. <b>Viewer</b> — read-only access.</div>
+        <div class="admin-tab-panel-head">
+          <h2>Team</h2>
+          <button class="btn btn-solid" id="add-team-btn">+ Add teammate</button>
+        </div>
+        <div class="admin-list" id="admin-team-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product modal -->
+  <div class="modal-backdrop" id="product-modal" style="display:none;">
+    <div class="modal">
+      <h3 id="product-modal-title">Add product</h3>
+      <form id="product-form">
+        <input type="hidden" id="pf-id">
+        <input type="hidden" id="pf-remove-flag" value="0">
+        <div class="field">
+          <label>Category</label>
+          <select id="pf-category">
+            <option value="supplement">Supplement</option>
+            <option value="perfume">Perfume</option>
+          </select>
+        </div>
+        <div class="field"><label>Name</label><input type="text" id="pf-name" required></div>
+        <div class="field"><label>Short description</label><input type="text" id="pf-desc" required></div>
+
+        <div class="field">
+          <label>Product photo</label>
+          <div class="photo-upload">
+            <div class="photo-preview" id="pf-photo-preview">
+              <img id="pf-photo-img" alt="">
+              <span class="photo-placeholder" id="pf-photo-placeholder">no photo</span>
+            </div>
+            <div class="photo-upload-actions">
+              <input type="file" id="pf-image" accept="image/*">
+              <button type="button" class="btn btn-small" id="pf-remove-photo" style="display:none; align-self:flex-start;">Remove photo</button>
+              <span class="photo-hint">JPG or PNG, up to 3MB. Leave empty to keep using the color swatch.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label>Price (USD)</label><input type="number" min="0" step="1" id="pf-price" required></div>
+          <div class="field"><label>Unit / size</label><input type="text" id="pf-unit" placeholder="e.g. 60 capsules"></div>
+        </div>
+        <div class="field">
+          <label>Accent color</label>
+          <select id="pf-accent">
+            <option value="rose">Rose</option>
+            <option value="mocha">Mocha</option>
+            <option value="gold">Gold</option>
+            <option value="nude">Nude</option>
+          </select>
+        </div>
+
+        <div class="cat-fields" id="fields-supplement">
+          <div class="field-row">
+            <div class="field"><label>Ingredient 1</label><input type="text" id="pf-ing1n" placeholder="e.g. Marine Collagen"></div>
+            <div class="field"><label>Amount</label><input type="text" id="pf-ing1a" placeholder="e.g. 2,500mg"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Ingredient 2</label><input type="text" id="pf-ing2n" placeholder="e.g. Vitamin C"></div>
+            <div class="field"><label>Amount</label><input type="text" id="pf-ing2a" placeholder="e.g. 40mg"></div>
+          </div>
+          <div class="field"><label>Benefit tag</label><input type="text" id="pf-tag" placeholder="e.g. may support skin elasticity"></div>
+        </div>
+
+        <div class="cat-fields" id="fields-perfume">
+          <div class="field"><label>Top notes</label><input type="text" id="pf-top" placeholder="e.g. Bergamot, pink pepper"></div>
+          <div class="field"><label>Heart notes</label><input type="text" id="pf-heart" placeholder="e.g. Vanilla, jasmine"></div>
+          <div class="field"><label>Base notes</label><input type="text" id="pf-base" placeholder="e.g. White musk, amber"></div>
+        </div>
+
+        <label class="toggle-pill" style="margin-top:6px;"><input type="checkbox" id="pf-active" checked> Visible on storefront</label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-small" id="product-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-solid">Save product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Team modal -->
+  <div class="modal-backdrop" id="team-modal" style="display:none;">
+    <div class="modal">
+      <h3>Add teammate</h3>
+      <form id="team-form">
+        <div class="field"><label>Email</label><input type="email" id="tf-email" required></div>
+        <div class="field"><label>Temporary password</label><input type="text" id="tf-password" minlength="6" required></div>
+        <p style="font-size:12px; color:var(--ink-faint); margin:-8px 0 14px;">At least 6 characters. Share it with them directly — they should change it after logging in.</p>
+        <div class="field">
+          <label>Role</label>
+          <select id="tf-role">
+            <option value="viewer">Viewer — view only</option>
+            <option value="editor">Editor — add &amp; edit</option>
+            <option value="admin">Admin — full control</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-small" id="team-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-solid">Add teammate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+  sendPasswordResetEmail, createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, collection, doc, getDoc, getDocs,
+  setDoc, addDoc, updateDoc, deleteDoc, onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+/* ============================================================
+   FIREBASE SETUP
+   Replace these with your own project's values from the
+   Firebase console → Project settings → General → Your apps.
+   See the setup guide that came with this file for full steps.
+============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyBwh4TXBznwF5Lj4l3qzXy7lgu2SyvOovU",
+  authDomain: "lumina-store-524dd.firebaseapp.com",
+  projectId: "lumina-store-524dd",
+  storageBucket: "lumina-store-524dd.firebasestorage.app",
+  messagingSenderId: "285389303860",
+  appId: "1:285389303860:web:57534ae664ad7ba8875a61"
+};
+
+const NEEDS_SETUP = firebaseConfig.apiKey === "YOUR_API_KEY";
+let app, auth, db, storage;
+if(!NEEDS_SETUP){
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  storage = getStorage(app);
+}
+
+let currentUser = null;   // { uid, email, role }
+let products = [];        // live-synced from Firestore
+let teamList = [];        // [{uid, email, role}], loaded on demand
+let secondaryApp = null;  // used only to create teammate accounts without losing the admin's session
+
+function getSecondaryAuth(){
+  if(!secondaryApp){ secondaryApp = initializeApp(firebaseConfig, 'Secondary'); }
+  return getAuth(secondaryApp);
+}
+
+/* ============================================================
+   STOREFRONT RENDERING
+============================================================ */
+function iconFor(category){
+  if(category === 'supplement'){
+    return '<svg viewBox="0 0 80 40"><path d="M5 20a15 15 0 0 1 15-15h40a15 15 0 0 1 0 30H20A15 15 0 0 1 5 20z" fill="#F8F2EC" stroke="#3D2B26" stroke-width="2"/><path d="M40 5v30" stroke="#3D2B26" stroke-width="2"/><path d="M20 5a15 15 0 0 0 0 30" fill="#3D2B26" opacity=".25"/></svg>';
+  }
+  return '<svg viewBox="0 0 60 70"><rect x="14" y="26" width="32" height="38" rx="6" fill="#F8F2EC" stroke="#3D2B26" stroke-width="2"/><rect x="22" y="14" width="16" height="14" rx="3" fill="#D9B8A3" stroke="#3D2B26" stroke-width="2"/><rect x="18" y="4" width="24" height="10" rx="4" fill="#C99C8B" stroke="#3D2B26" stroke-width="2"/></svg>';
+}
+function escapeHtml(s){
+  return String(s===undefined||s===null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function productCardHtml(p){
+  let mid = '';
+  if(p.category === 'supplement'){
+    mid = `<div class="facts">
+        <div class="facts-title">Supplement Facts</div>
+        <div class="facts-row"><span>${escapeHtml(p.ing1n||'—')}</span><span>${escapeHtml(p.ing1a||'')}</span></div>
+        <div class="facts-row"><span>${escapeHtml(p.ing2n||'—')}</span><span>${escapeHtml(p.ing2a||'')}</span></div>
+        <div class="facts-tag">${escapeHtml(p.tag||'')}</div>
+      </div>`;
+  } else {
+    mid = `<div class="pyramid">
+        <div class="note-row"><div class="note-label"><span>Top</span></div><div class="note-bar"><span style="width:80%;background:var(--gold);"></span></div><div class="note-words">${escapeHtml(p.top||'')}</div></div>
+        <div class="note-row"><div class="note-label"><span>Heart</span></div><div class="note-bar"><span style="width:62%;background:var(--rose);"></span></div><div class="note-words">${escapeHtml(p.heart||'')}</div></div>
+        <div class="note-row"><div class="note-label"><span>Base</span></div><div class="note-bar"><span style="width:46%;background:var(--mocha);"></span></div><div class="note-words">${escapeHtml(p.base||'')}</div></div>
+      </div>`;
+  }
+  const swatchInner = p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.name)}">` : iconFor(p.category);
+  return `<div class="card reveal in-view">
+      <div class="swatch accent-${p.accent||'nude'}">${swatchInner}</div>
+      <h3 class="card-name">${escapeHtml(p.name)}</h3>
+      <p class="card-desc">${escapeHtml(p.desc)}</p>
+      <div class="card-price">$${escapeHtml(p.price)}${p.unit ? ' · '+escapeHtml(p.unit) : ''}</div>
+      ${mid}
+      <a href="#" class="btn btn-small">Add to ritual</a>
+    </div>`;
+}
+function renderStorefront(){
+  const supGrid = document.getElementById('supplements-grid');
+  const perGrid = document.getElementById('perfume-grid');
+  if(!supGrid || !perGrid) return;
+  const sup = products.filter(p => p.category === 'supplement' && p.active);
+  const per = products.filter(p => p.category === 'perfume' && p.active);
+  supGrid.innerHTML = sup.length ? sup.map(productCardHtml).join('') : '<p class="empty-note">No supplements live right now — check back soon.</p>';
+  perGrid.innerHTML = per.length ? per.map(productCardHtml).join('') : '<p class="empty-note">No fragrances live right now — check back soon.</p>';
+}
+
+/* ============================================================
+   PERMISSIONS
+   Enforced for real in Firestore Security Rules — this client-side
+   check only controls which buttons appear. A denied write will be
+   rejected by Firebase itself even if someone tampers with the page.
+============================================================ */
+function can(action){
+  if(!currentUser) return false;
+  const role = currentUser.role;
+  if(action === 'view') return true;
+  if(action === 'add' || action === 'edit') return role === 'admin' || role === 'editor';
+  if(action === 'delete') return role === 'admin';
+  if(action === 'manageTeam') return role === 'admin';
+  return false;
+}
+
+/* ============================================================
+   ROUTING
+============================================================ */
+function openAdmin(){
+  document.getElementById('site-view').style.display = 'none';
+  document.getElementById('admin-view').style.display = 'block';
+  if(NEEDS_SETUP){
+    document.getElementById('setup-banner').style.display = 'block';
+    document.getElementById('login-form').querySelectorAll('input,button').forEach(el => el.disabled = true);
+    showLoginScreen();
+    return;
+  }
+  if(currentUser){ showDashboard(); } else { showLoginScreen(); }
+}
+function backToSite(){
+  document.getElementById('admin-view').style.display = 'none';
+  document.getElementById('site-view').style.display = 'block';
+  history.replaceState(null,'',location.pathname+location.search);
+}
+function showLoginScreen(){
+  document.getElementById('admin-login').style.display = 'flex';
+  document.getElementById('admin-login').style.flexDirection = 'column';
+  document.getElementById('admin-dashboard').style.display = 'none';
+  document.getElementById('login-error').style.display = 'none';
+}
+function showDashboard(){
+  document.getElementById('admin-login').style.display = 'none';
+  document.getElementById('admin-dashboard').style.display = 'flex';
+  document.getElementById('admin-dashboard').style.flexDirection = 'column';
+  document.getElementById('current-username').textContent = currentUser.email;
+  const badge = document.getElementById('current-role-badge');
+  badge.textContent = currentUser.role;
+  badge.className = 'role-badge role-' + currentUser.role;
+  document.getElementById('team-tab-btn').style.display = can('manageTeam') ? 'inline-block' : 'none';
+  document.getElementById('add-product-btn').style.display = can('add') ? 'inline-flex' : 'none';
+  switchTab('products');
+  renderAdminProducts();
+  if(can('manageTeam')) loadTeamList();
+}
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('tab-products').style.display = tab === 'products' ? 'block' : 'none';
+  document.getElementById('tab-team').style.display = tab === 'team' ? 'block' : 'none';
+  if(tab === 'team' && can('manageTeam')) loadTeamList();
+}
+
+/* ============================================================
+   PRODUCTS — Firestore-backed, live-synced
+============================================================ */
+function renderAdminProducts(){
+  const list = document.getElementById('admin-product-list');
+  if(!list) return;
+  if(!products.length){ list.innerHTML = '<p class="empty-note">No products yet.</p>'; return; }
+  list.innerHTML = products.map(p => `
+    <div class="admin-row ${p.active ? '' : 'row-hidden'}">
+      <div class="row-swatch accent-${p.accent||'nude'}">${p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}" alt="">` : ''}</div>
+      <div class="row-main">
+        <div class="rname">${escapeHtml(p.name)}</div>
+        <div class="rmeta">${p.unit ? escapeHtml(p.unit) : ''}</div>
+      </div>
+      <span class="row-cat">${p.category}</span>
+      <div class="row-price"><span>$</span><input type="number" min="0" step="1" value="${escapeHtml(p.price)}" ${can('edit') ? '' : 'disabled'} onchange="quickUpdatePrice('${p.id}', this.value)"></div>
+      <label class="toggle-pill">
+        <input type="checkbox" ${p.active ? 'checked' : ''} ${can('edit') ? '' : 'disabled'} onchange="toggleProductActive('${p.id}')">
+        visible
+      </label>
+      <div class="row-actions">
+        ${can('edit') ? `<button class="btn btn-small" onclick="openProductModal('${p.id}')">Edit</button>` : ''}
+        ${can('delete') ? `<button class="btn btn-danger" onclick="deleteProduct('${p.id}')">Delete</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+async function quickUpdatePrice(id, value){
+  if(!can('edit')) return;
+  const price = Number(value) || 0;
+  try{ await updateDoc(doc(db,'products',id), {price}); }
+  catch(e){ alert('Could not update price: ' + e.message); renderAdminProducts(); }
+}
+async function toggleProductActive(id){
+  if(!can('edit')) return;
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  try{ await updateDoc(doc(db,'products',id), {active: !p.active}); }
+  catch(e){ alert('Could not update visibility: ' + e.message); renderAdminProducts(); }
+}
+async function deleteProductFn(id){
+  if(!can('delete')) return;
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  if(!confirm(`Delete "${p.name}"? This can't be undone.`)) return;
+  try{ await deleteDoc(doc(db,'products',id)); }
+  catch(e){ alert('Could not delete: ' + e.message); }
+}
+function openProductModal(id){
+  const editing = !!id;
+  document.getElementById('product-modal-title').textContent = editing ? 'Edit product' : 'Add product';
+  const p = editing ? products.find(x => x.id === id) : null;
+  document.getElementById('pf-id').value = id || '';
+  document.getElementById('pf-category').value = p ? p.category : 'supplement';
+  document.getElementById('pf-name').value = p ? p.name : '';
+  document.getElementById('pf-desc').value = p ? p.desc : '';
+  document.getElementById('pf-price').value = p ? p.price : '';
+  document.getElementById('pf-unit').value = p ? (p.unit||'') : '';
+  document.getElementById('pf-accent').value = p ? (p.accent||'nude') : 'nude';
+  document.getElementById('pf-ing1n').value = p ? (p.ing1n||'') : '';
+  document.getElementById('pf-ing1a').value = p ? (p.ing1a||'') : '';
+  document.getElementById('pf-ing2n').value = p ? (p.ing2n||'') : '';
+  document.getElementById('pf-ing2a').value = p ? (p.ing2a||'') : '';
+  document.getElementById('pf-tag').value = p ? (p.tag||'') : '';
+  document.getElementById('pf-top').value = p ? (p.top||'') : '';
+  document.getElementById('pf-heart').value = p ? (p.heart||'') : '';
+  document.getElementById('pf-base').value = p ? (p.base||'') : '';
+  document.getElementById('pf-active').checked = p ? !!p.active : true;
+
+  // photo field reset
+  document.getElementById('pf-image').value = '';
+  document.getElementById('pf-remove-flag').value = '0';
+  const img = document.getElementById('pf-photo-img');
+  const placeholder = document.getElementById('pf-photo-placeholder');
+  const removeBtn = document.getElementById('pf-remove-photo');
+  if(p && p.imageUrl){
+    img.src = p.imageUrl; img.style.display = 'block'; placeholder.style.display = 'none';
+    removeBtn.style.display = 'inline-flex';
+  } else {
+    img.src = ''; img.style.display = 'none'; placeholder.style.display = 'block';
+    removeBtn.style.display = 'none';
+  }
+
+  updateCategoryFields();
+  document.getElementById('product-modal').style.display = 'flex';
+}
+function updateCategoryFields(){
+  const cat = document.getElementById('pf-category').value;
+  document.getElementById('fields-supplement').classList.toggle('show', cat === 'supplement');
+  document.getElementById('fields-perfume').classList.toggle('show', cat === 'perfume');
+}
+function closeProductModal(){ document.getElementById('product-modal').style.display = 'none'; }
+
+/* ============================================================
+   TEAM — Firebase Auth accounts + Firestore role documents
+============================================================ */
+async function loadTeamList(){
+  const list = document.getElementById('admin-team-list');
+  if(!can('manageTeam')){
+    if(list) list.innerHTML = '<p class="empty-note">You do not have access to manage the team.</p>';
+    return;
+  }
+  try{
+    const snap = await getDocs(collection(db,'roles'));
+    teamList = snap.docs.map(d => ({uid:d.id, ...d.data()}));
+  }catch(e){
+    list.innerHTML = `<p class="empty-note">Could not load the team: ${escapeHtml(e.message)}</p>`;
+    return;
+  }
+  renderAdminTeam();
+}
+function renderAdminTeam(){
+  const list = document.getElementById('admin-team-list');
+  if(!list || !can('manageTeam')) return;
+  const adminCount = teamList.filter(x => x.role === 'admin').length;
+  list.innerHTML = teamList.map(u => {
+    const isSelf = currentUser && u.uid === currentUser.uid;
+    const canRemove = !isSelf && !(u.role === 'admin' && adminCount <= 1);
+    const lockRole = (u.role === 'admin' && adminCount <= 1);
+    return `
+    <div class="admin-row">
+      <div class="row-main">
+        <div class="rname">${escapeHtml(u.email)}${isSelf ? ' (you)' : ''}</div>
+        <div class="rmeta">role: ${escapeHtml(u.role)}</div>
+      </div>
+      <select onchange="changeUserRole('${u.uid}', this.value)" ${lockRole ? 'disabled' : ''} style="padding:8px 10px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); font-size:12.5px;">
+        <option value="viewer" ${u.role==='viewer'?'selected':''}>Viewer</option>
+        <option value="editor" ${u.role==='editor'?'selected':''}>Editor</option>
+        <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+      </select>
+      <div class="row-actions">
+        ${canRemove ? `<button class="btn btn-danger" onclick="removeTeamMember('${u.uid}')">Remove</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+async function changeUserRole(uid, role){
+  if(!can('manageTeam')) return;
+  const u = teamList.find(x => x.uid === uid);
+  if(!u) return;
+  if(u.role === 'admin' && role !== 'admin'){
+    const adminCount = teamList.filter(x => x.role === 'admin').length;
+    if(adminCount <= 1){ alert("Can't remove the last admin."); renderAdminTeam(); return; }
+  }
+  try{ await updateDoc(doc(db,'roles',uid), {role}); await loadTeamList(); }
+  catch(e){ alert('Could not change role: ' + e.message); }
+}
+async function removeTeamMember(uid){
+  if(!can('manageTeam')) return;
+  const u = teamList.find(x => x.uid === uid);
+  if(!u) return;
+  if(!confirm(`Remove ${u.email} from the team? This revokes their access — it does not delete their login account.`)) return;
+  try{ await deleteDoc(doc(db,'roles',uid)); await loadTeamList(); }
+  catch(e){ alert('Could not remove teammate: ' + e.message); }
+}
+function closeTeamModal(){ document.getElementById('team-modal').style.display = 'none'; }
+
+/* ============================================================
+   AUTH
+============================================================ */
+async function fetchRole(uid){
+  try{
+    const snap = await getDoc(doc(db,'roles',uid));
+    return snap.exists() ? snap.data().role : null;
+  }catch(e){ return null; }
+}
+if(!NEEDS_SETUP){
+  onAuthStateChanged(auth, async (user) => {
+    if(user){
+      const role = await fetchRole(user.uid);
+      if(!role){
+        await signOut(auth);
+        currentUser = null;
+        document.getElementById('login-error').textContent = "That account doesn't have a role assigned yet — ask an admin to add you under Team & privileges.";
+        document.getElementById('login-error').style.display = 'block';
+        showLoginScreen();
+        return;
+      }
+      currentUser = {uid: user.uid, email: user.email, role};
+      if(document.getElementById('admin-view').style.display !== 'none') showDashboard();
+    } else {
+      currentUser = null;
+      if(document.getElementById('admin-view').style.display !== 'none') showLoginScreen();
+    }
+    onAuthStateChanged.__ready = true;
+  });
+}
+
+/* ============================================================
+   EXPOSE FUNCTIONS USED BY INLINE onclick/onchange HANDLERS
+   (required because this script runs as an ES module, whose
+   top-level scope isn't automatically global)
+============================================================ */
+window.openProductModal = openProductModal;
+window.deleteProduct = (id) => deleteProductFn(id);
+window.toggleProductActive = toggleProductActive;
+window.quickUpdatePrice = quickUpdatePrice;
+window.changeUserRole = changeUserRole;
+window.removeTeamMember = removeTeamMember;
+
+/* ============================================================
+   INIT / EVENTS
+============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  // scroll reveal (static content only)
+  const revealEls = document.querySelectorAll('#site-view .reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // mobile burger
+  const burger = document.querySelector('.burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    Object.assign(navLinks.style, {flexDirection:'column', position:'absolute', top:'64px', left:'0', right:'0', background:'var(--bg-soft)', padding:'20px clamp(20px,5vw,48px)', borderBottom:'1px solid var(--line)', gap:'18px'});
+  });
+
+  // newsletter fake-submit
+  const nlForm = document.getElementById('nl-form');
+  nlForm.addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('nl-msg').style.display='block'; nlForm.reset(); });
+
+  // admin entry points
+  document.getElementById('open-admin-link').addEventListener('click', openAdmin);
+  document.getElementById('back-to-site-login').addEventListener('click', backToSite);
+  document.getElementById('back-to-site-btn').addEventListener('click', backToSite);
+  if(location.hash === '#admin') openAdmin();
+
+  if(NEEDS_SETUP) return; // nothing below this works without a real Firebase project
+
+  // products: live sync from Firestore, drives both storefront and admin list
+  onSnapshot(collection(db,'products'), (snap) => {
+    products = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    renderStorefront();
+    renderAdminProducts();
+  }, (err) => { console.error('products sync error', err); });
+
+  // login
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    const errEl = document.getElementById('login-error');
+    errEl.style.display = 'none';
+    try{
+      await signInWithEmailAndPassword(auth, email, password);
+      document.getElementById('login-form').reset();
+    }catch(err){
+      const friendly = {
+        'auth/invalid-credential': 'Incorrect email or password.',
+        'auth/user-not-found': 'Incorrect email or password.',
+        'auth/wrong-password': 'Incorrect email or password.',
+        'auth/too-many-requests': 'Too many attempts — try again in a few minutes.',
+        'auth/invalid-email': 'That email address looks invalid.'
+      };
+      errEl.textContent = friendly[err.code] || err.message;
+      errEl.style.display = 'block';
+    }
+  });
+  document.getElementById('forgot-password-btn').addEventListener('click', async () => {
+    const email = document.getElementById('login-email').value.trim();
+    if(!email){ alert('Type your email above first, then tap Forgot password.'); return; }
+    try{ await sendPasswordResetEmail(auth, email); alert('Password reset email sent to ' + email + '.'); }
+    catch(err){ alert('Could not send reset email: ' + err.message); }
+  });
+  document.getElementById('logout-btn').addEventListener('click', async () => { await signOut(auth); });
+
+  // tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // product modal
+  document.getElementById('add-product-btn').addEventListener('click', () => openProductModal(null));
+  document.getElementById('product-cancel-btn').addEventListener('click', closeProductModal);
+  document.getElementById('pf-category').addEventListener('change', updateCategoryFields);
+
+  // photo preview + validation
+  document.getElementById('pf-image').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    const img = document.getElementById('pf-photo-img');
+    const placeholder = document.getElementById('pf-photo-placeholder');
+    if(!file) return;
+    if(!file.type.startsWith('image/')){
+      alert('Please choose an image file.'); e.target.value = ''; return;
+    }
+    if(file.size > 3 * 1024 * 1024){
+      alert('That photo is over 3MB — please choose a smaller one.'); e.target.value = ''; return;
+    }
+    document.getElementById('pf-remove-flag').value = '0';
+    img.src = URL.createObjectURL(file);
+    img.style.display = 'block';
+    placeholder.style.display = 'none';
+    document.getElementById('pf-remove-photo').style.display = 'inline-flex';
+  });
+  document.getElementById('pf-remove-photo').addEventListener('click', () => {
+    document.getElementById('pf-image').value = '';
+    document.getElementById('pf-remove-flag').value = '1';
+    document.getElementById('pf-photo-img').style.display = 'none';
+    document.getElementById('pf-photo-placeholder').style.display = 'block';
+    document.getElementById('pf-remove-photo').style.display = 'none';
+  });
+
+  document.getElementById('product-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if(!can('add')) return;
+    const id = document.getElementById('pf-id').value;
+    const data = {
+      category: document.getElementById('pf-category').value,
+      name: document.getElementById('pf-name').value.trim(),
+      desc: document.getElementById('pf-desc').value.trim(),
+      price: Number(document.getElementById('pf-price').value) || 0,
+      unit: document.getElementById('pf-unit').value.trim(),
+      accent: document.getElementById('pf-accent').value,
+      ing1n: document.getElementById('pf-ing1n').value.trim(),
+      ing1a: document.getElementById('pf-ing1a').value.trim(),
+      ing2n: document.getElementById('pf-ing2n').value.trim(),
+      ing2a: document.getElementById('pf-ing2a').value.trim(),
+      tag: document.getElementById('pf-tag').value.trim(),
+      top: document.getElementById('pf-top').value.trim(),
+      heart: document.getElementById('pf-heart').value.trim(),
+      base: document.getElementById('pf-base').value.trim(),
+      active: document.getElementById('pf-active').checked
+    };
+    try{
+      let docId = id;
+      if(docId){ await updateDoc(doc(db,'products',docId), data); }
+      else { const newRef = await addDoc(collection(db,'products'), data); docId = newRef.id; }
+
+      const file = document.getElementById('pf-image').files[0];
+      const removeFlag = document.getElementById('pf-remove-flag').value === '1';
+      const existing = products.find(x => x.id === docId);
+
+      if(file){
+        if(existing && existing.imagePath){
+          try{ await deleteObject(storageRef(storage, existing.imagePath)); }catch(delErr){ /* ignore */ }
+        }
+        const path = `products/${docId}/${Date.now()}-${file.name}`;
+        const sRef = storageRef(storage, path);
+        await uploadBytes(sRef, file);
+        const url = await getDownloadURL(sRef);
+        await updateDoc(doc(db,'products',docId), {imageUrl: url, imagePath: path});
+      } else if(removeFlag){
+        if(existing && existing.imagePath){
+          try{ await deleteObject(storageRef(storage, existing.imagePath)); }catch(delErr){ /* ignore */ }
+        }
+        await updateDoc(doc(db,'products',docId), {imageUrl: '', imagePath: ''});
+      }
+
+      closeProductModal();
+    }catch(err){ alert('Could not save product: ' + err.message); }
+  });
+
+  // team modal
+  document.getElementById('add-team-btn').addEventListener('click', () => {
+    document.getElementById('team-form').reset();
+    document.getElementById('team-modal').style.display = 'flex';
+  });
+  document.getElementById('team-cancel-btn').addEventListener('click', closeTeamModal);
+  document.getElementById('team-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if(!can('manageTeam')) return;
+    const email = document.getElementById('tf-email').value.trim();
+    const password = document.getElementById('tf-password').value;
+    const role = document.getElementById('tf-role').value;
+    const secAuth = getSecondaryAuth();
+    try{
+      const cred = await createUserWithEmailAndPassword(secAuth, email, password);
+      await setDoc(doc(db,'roles',cred.user.uid), {email, role});
+      await signOut(secAuth);
+      closeTeamModal();
+      document.getElementById('team-form').reset();
+      await loadTeamList();
+    }catch(err){
+      const friendly = {
+        'auth/email-already-in-use': 'That email already has an account.',
+        'auth/weak-password': 'Password must be at least 6 characters.',
+        'auth/invalid-email': 'That email address looks invalid.'
+      };
+      alert(friendly[err.code] || err.message);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
